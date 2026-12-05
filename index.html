@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WrapperTube Downloader</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 500px; margin: 40px auto; padding: 0 20px; }
+    input { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
+    button { padding: 10px 16px; cursor: pointer; }
+    .result { margin-top: 20px; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h2>WrapperTube Video Downloader</h2>
+  <p>Paste a WrapperTube video URL or video ID:</p>
+  
+  <input type="text" id="videoInput" placeholder="https://wrappertube.org">
+  <button onclick="generateLink()">Download</button>
+
+  <div class="result" id="output"></div>
+
+  <script>
+    function generateLink() {
+      const input = document.getElementById('videoInput').value.trim();
+      const output = document.getElementById('output');
+      
+      let videoId = input;
+      if (input.includes('v=')) {
+        videoId = input.split('v=')[1].split('&')[0];
+      } else if (input.includes('/embed/')) {
+        videoId = input.split('/embed/')[1].split('?')[0];
+      }
+
+      if (!videoId) {
+        output.innerHTML = '<p style="color:red;">Please enter a valid URL or video ID.</p>';
+        return;
+      }
+
+      const directUrl = 'https://wrappertube.org/dynamic/videos/' + encodeURIComponent(videoId) + '.mp4';
+
+      output.innerHTML =
+        '<p><a href="' + directUrl + '" download="' + videoId + '.mp4" target="_blank">Video link</a></p>' +
+        '<p><small>Tip: Right-click the link and choose <strong>Save link as...</strong></small></p>';
+    }
+  </script>
+</body>
+</html>
